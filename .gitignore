@@ -1,0 +1,21 @@
+# personal data and local backups: never commit
+data/
+.bak/
+*.db
+__pycache__/
+
+# Flutter (the android/ folder is generated in CI)
+mobile/.dart_tool/
+mobile/build/
+mobile/android/
+mobile/.flutter-plugins*
+mobile/pubspec.lock
+mobile/test/
+
+# signing keys
+*.jks
+*.keystore
+key.properties
+
+# real budget data used to seed the database
+seed.json

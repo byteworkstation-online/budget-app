@@ -1,0 +1,24 @@
+# Monthly Budget app behind the shared Traefik proxy (/root/traefik).
+#   cd /root/budget-app && docker compose up -d --build
+# Data: ./data/budget.db (SQLite) — back up by copying that file.
+name: budget-app
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    networks:
+      - traefik
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=traefik'
+      - 'traefik.http.routers.budget-app.rule=Host(`expensetracker.byteworkstation.online`)'
+      - 'traefik.http.routers.budget-app.entrypoints=websecure'
+      - 'traefik.http.routers.budget-app.tls.certresolver=myresolver'
+      - 'traefik.http.services.budget-app.loadbalancer.server.port=8000'
+
+networks:
+  traefik:
+    external: true
